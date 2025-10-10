@@ -1,0 +1,85 @@
+/* Hero background with subtle food image */
+.hero-section {
+    min-height: 90vh;
+    background: url('/static/images/food-bg.jpg') center/cover no-repeat;
+    position: relative;
+    padding: 60px 20px;
+    background-color: #2e7d32; /* fallback green */
+}
+
+/* Fade animation on load */
+.animate-fade-up {
+    animation: fadeUp 1.2s ease-in-out both;
+}
+
+.animate-fade-in {
+    animation: fadeIn 2s ease-in-out both;
+}
+
+.animate-hover:hover {
+    transform: scale(1.05);
+    transition: all 0.3s ease-in-out;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+
+.navbar-brand {
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+}
+
+.nav-link {
+  font-size: 1.1rem;
+}
+
+footer {
+    /* position: fixed; */
+  font-size: 1rem;
+  background-color: hsl(210, 11%, 15%);
+  
+}
+
+.card-title {
+    font-size: 1.3rem;
+}
+
+.card img {
+    height: 220px;
+    object-fit: cover;
+}
+
+
+
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+.page-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex-grow: 1;
+}

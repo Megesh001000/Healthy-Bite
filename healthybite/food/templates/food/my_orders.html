@@ -1,0 +1,75 @@
+{%extends 'base/layout.html'%}{% comment %} 
+{%load static%}
+{%block content%}
+<div class='container mt-4'>
+    <h2>My Orders</h2>
+    <table class='table table-bordered mt-3'>
+        <thead>
+            <tr>
+                <th>Food Items</th>
+                <th>Quantity</th>
+                <th>Ordered_on</th>
+                <th>Address</th>
+            </tr>
+        </thead>
+        <tbody>
+            {%for order in orders%}
+                    <td>{{order.food_item.name}}</td>
+                    <td>{{order.quantity}}</td>
+                    <td>{{order.ordered_at}}</td>
+                    <td>{{order.address}}</td>
+
+
+        </tbody>
+        {% empty %}
+                <tr><td colspan="4">No orders yet.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+
+{%endblock%} {% endcomment %}
+
+{% comment %} {% extends 'base/layout.html' %} {% endcomment %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">My Orders</h2>
+
+    {% if orders %}
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Food Item</th>
+                    <th>Quantity</th>
+                    <th>Total Price</th>
+                    <th>Ordered At</th>
+                    <th>Delivery Address</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ order.food_item.name }}</td>
+                    <td>{{ order.quantity }}</td>
+                    <td>₹ {{ order.food_item.price|floatformat:2|add:""|add:order.quantity|floatformat:2 }}</td>
+                    <td>{{ order.ordered_at|date:"M d, Y H:i" }}</td>
+                    <td>{{ order.address }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="alert alert-warning text-center">
+            <p>You have not placed any orders yet.</p>
+            <a href="{% url 'food:menu' %}" class="btn btn-success mt-2">Browse Menu</a>
+        </div>
+    {% endif %}
+
+
+    <th>Status</th>
+</div>
+
+{% endblock %}
