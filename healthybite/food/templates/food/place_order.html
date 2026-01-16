@@ -1,21 +1,62 @@
 {% extends 'base/layout.html' %}
 {%load static%}
+{% load widget_tweaks %}
 {% block title %}Order - {{ food.name }}{% endblock %}
 
 {% block content %}
 <div class="container py-5">
-    <h2 class="mb-4 text-success">Order: {{ food.name }}</h2>
-    <div class="row">
-        <div class="col-md-6">
-            <img src="{{ food.get_image }}" class="img-fluid rounded shadow" alt="{{ food.name }}">
-        </div>
-        <div class="col-md-6">
-            <form method="post">
-                {% csrf_token %}
-                {{ form.as_p }}
-                <button type="submit" class="btn btn-primary mt-2">Place Order</button>
-            </form>
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+            <div class="card shadow-sm rounded-4 overflow-hidden">
+                <div class="row g-0">
+
+                    <div class="col-md-5 bg-light p-3 text-center">
+                        <img src="{{food.get_image}}" alt="{{food.name}}" class="img-fluid rounded mb-3" style="height:220px; object-fit:cover;">
+                        <h5 class="fw-bold">{{food.name}}</h5>
+                        <p class="text-muted mb-1">₹{{food.price}}</p>
+                        <span class="badge bg-success">Available</span>
+                    </div>
+
+                    <div class="col-md-7 p-4">
+                        <h4 class="fw-bold mb-3"> Delivery Details</h4>
+
+                        <form method="post" novalidate>
+                            {% csrf_token %}
+
+                            
+                            {% for field in form  %}
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">
+                                        {{field.label}}
+                                    </label>
+                                    {{field|add_class:'form-control border-primary'}}
+                                    
+                                    {% if field.errors %}
+                                        <div class="text-danger small mt-1">
+                                            {{field.errors|striptags}}
+                                        </div>
+                                    {% endif %}
+                                        
+                                </div>
+                            {% endfor %}
+                             <button type="submit"
+                                    class="btn btn-success w-100 py-2 fw-bold mt-3">
+                                Confirm & Proceed to Payment
+                            </button>
+                                
+                        </form>
+                    </div>
+                    
+                </div>
+            </div>
         </div>
     </div>
+    
+    
 </div>
+<style>
+.btn-success:hover {
+    transform: translateY(-1px);
+}
+</style>
 {% endblock %}

@@ -25,8 +25,10 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('food.urls')),
     
+    path('accounts/',include(('accounts.urls','accounts'),namespace='accounts') ),
     path('', include(('core.urls', 'core'), namespace='core')),
     path('foods/',include(('food.urls','food'),namespace='foods')),
+    # path('accounts/',include(('accounts.urls','accounts')),namespace='accounts')
     # path('category',include(('catergory_list','category'),namespace='category'))
  
     # path('menu/',include('food.urls')),

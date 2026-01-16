@@ -1,0 +1,54 @@
+{% extends "base/layout.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="text-center mb-4">
+                <h3 class="fw-bold">Confirm Payment</h3>
+                <p class="text-muted small">Secure Payment</p>
+            </div>
+            <div class="card mb-4 shadow-sm">
+                <div class="row g-0 align-items-center">
+                    <div class="col-4">
+                        <img src="{{order.food_item.image_url}}" alt="{{order.food_item.name}}" class="img-fluid rounded"
+                        style="height:120px;object-fit:cover; " />
+
+                    </div>
+                    <div class="col-8">
+                        <div class="card-body">
+                            <h5 class="fw-bold mb-1">{{order.food_item.name}}</h5>
+                            <p class="text-muted small mb-1">Quantity: {{order.quantity}}</p>
+                            <p class="mb-1">₹{{order.food_item.price}}</p>
+                            <hr class="my-2">
+                            <p class="text-success fs-5 fw-bold mb-0">₹{{order.food_item.price|floatformat:0}}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid gap-3">
+                <form method="post" action="{%url 'food:verify_payment' order.id%}">
+                    {% csrf_token %}
+                    <input type="hidden" name="payment_result" value="success">
+                    <button class="btn btn-success btn-lg w-100">
+                        Pay Now
+                    </button>
+                </form>
+            </div>
+          
+            <div class="d-grid gap-3 mt-3">
+                <form method="post" action="{%url 'food:verify_payment' order.id%}">
+                    {% csrf_token %}
+                    <input type="hidden" name="payment_result" value="failed">
+                    <button class="btn btn-danger btn-lg w-100">
+                        Cancel Payment
+                    </button>
+                </form>
+            </div>
+        </div>fs
+    </div>
+</div>
+    
+{% endblock  %}
+    

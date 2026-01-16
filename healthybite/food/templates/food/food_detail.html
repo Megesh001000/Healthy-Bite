@@ -28,10 +28,14 @@
                 <h5 class="text-primary mt-4">Ingredients</h5>
                 <p>{{ food.ingredients }}</p>
             {% endif %}
-
+            
             <div class="mt-4">
                 <span class="fs-4 fw-bold text-primary">₹{{ food.price }}</span>
-                <a href="{% url 'food:place_order' food.slug %}" class="btn btn-warning btn-lg ms-3">Order Now</a>
+                {%if user.is_authenticated%}
+                    <a href="{% url 'food:place_order' food.slug %}" class="btn btn-warning btn-lg ms-3">Order Now</a>
+                {%else%}
+                     <a href="{% url 'accounts:login'  %}" class="btn btn-secondary btn-lg ms-3">Login In Order</a>
+                {%endif%}
             </div>
         </div>
     </div>

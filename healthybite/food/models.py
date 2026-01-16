@@ -55,6 +55,11 @@ class Order(models.Model):
           ('Dellivered','Delivered'),
           ('Cancelled','Cancelled')
      ]
+     PAYMENT_STATUS_CHOICES=[
+          ('PENDING','Pending'),
+          ('PAID','Paid'),
+          ('FAILED','Failed')
+     ]
 
      food_item=models.ForeignKey("Fooditem", on_delete=models.CASCADE)
      customer_name=models.CharField(max_length=200,)
@@ -64,7 +69,10 @@ class Order(models.Model):
      ordered_at=models.DateTimeField(default=timezone.now)
      email=models.EmailField(max_length=100,null=True,blank=True)
      user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True)
-
+     payment_status=models.CharField(max_length=10,choices=PAYMENT_STATUS_CHOICES,default='PENDING')
+     payment_method=models.CharField(max_length=20,blank=True,null=True)
+     payment_reference=models.CharField(max_length=100,blank=True,null=True)
+     paid_at=models.DateField(blank=True,null=True)
      def total_price(self):
           return self.food_item.price * self.quantity
      def __str__(self):

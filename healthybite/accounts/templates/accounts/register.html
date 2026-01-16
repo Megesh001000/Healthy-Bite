@@ -1,0 +1,101 @@
+{%extends 'base/layout.html'%}
+{%block content%}
+{%load static%}
+{%load widget_tweaks%}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm align-items-center my-5">
+                <div class="card-body p-4">
+                    <h3 class="text-center fw-bold mb-3 text-success">Create an Account</h3>
+                    <p class="text-black text-center text-muted mb-4">
+                        Join HealthyBite to place orders faster and track your past orders easily.
+
+                    </p>
+                    
+                    {%if form.non_field_errors%}
+                        <div class="alert alert-danger">
+                            {%for error in form.non_field_errors%}
+                                <div>{{error}}</div>
+                            {%endfor%}
+                        </div>
+
+                    {%endif%}
+
+                    <form method='POST' novalidate>
+                        {%csrf_token%}
+                        {%for field in form%}
+                        
+                            <div class="mb-3">
+                                <label for="{{field.id_for_label}}" class="form-label">
+                                    {{field.label}}
+                                        
+                                </label>
+                        
+                             
+                                {{ field|add_class:"form-control" }}
+
+                                {%if field.errors%}
+                                    <div class="text-danger small mt-1">
+                                        {%for error in field.errors%}
+                                            <div>
+                                                {{error}}
+                                            </div>
+                                        {%endfor%}
+                                    </div>
+                                {%endif%}
+                           
+                                {%if field.help_text%}
+                                <div class="form-text">{{ field.help_text|safe }}</div>
+                                {%endif%}
+                            
+                            </div>
+                        {%endfor%}
+                        <div class="form-check mb-3">
+                            {{form.accept_terms|add_class:"form-check-input"}}
+                            <label  class="form-check-label">
+                                I agree to the
+                                <a href="#" class="text-decorationn-none">Terms & Conditions</a>
+                            </label>
+                        
+                            {%if form.accept_terms.errors%}
+                                <div class="text-danger small">
+                                    {%for error in form.accept_terms.errors%}
+                                        {{error}}
+                                    {%endfor%}
+                                </div>
+                            {%endif%}
+                        </div> 
+
+                            
+                            <button class="btn btn-success w-100 mt-2" type="submit">
+                                Register
+                            </button>
+                         
+                    </form>
+
+                            <p class="text-center text-muted mb-3 mt-0">
+                                 Already have an account?
+                                 <a href="{%url 'accounts:login'%}" class="text-decoration-none">Login here</a>
+                            </p>
+                      
+                            
+
+
+                  
+                    
+
+
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+   
+
+
+</div>
+
+{%endblock%}

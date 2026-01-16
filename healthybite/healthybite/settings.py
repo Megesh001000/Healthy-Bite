@@ -26,7 +26,9 @@ SECRET_KEY = 'django-insecure-u@*9a1@%&*tg_ah8ol7fctzuf)&zx%*q$d=8p359@&p_z5b^jr
 DEBUG = True
 
 ALLOWED_HOSTS = []
-
+LOGIN_REDIRECT_URL = 'core:menu'
+LOGOUT_REDIRECT_URL = 'core:home'
+LOGIN_URL = 'accounts:login'
 
 # Application definition
 
@@ -40,6 +42,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'widget_tweaks',
+
 ]
 
 MIDDLEWARE = [
@@ -131,6 +135,10 @@ MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
 
+AUTHENTICATION_BACKENDS = [
+    'accounts.loginauth.UsernameEmailAuth',
+    'django.contrib.auth.backends.ModelBackend',
+]
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
@@ -139,3 +147,19 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 import os
 MEDIA_URL='/media/'
 MEDIA_ROOT=BASE_DIR/ 'media'
+
+from dotenv import load_dotenv
+load_dotenv()
+
+EMAIL_BACKEND="django.core.mail.backends.smtp.EmailBackend"
+EMAIL_HOST='smtp.gmail.com'
+EMAIL_PORT=587
+EMAIL_USE_TLS=True
+
+EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER')
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')
+
+DEFAULT_FROM_EMAIL=f"HealthyBite <{EMAIL_HOST_USER}>"
+
+print("EMAIL USER:", os.getenv("EMAIL_HOST_USER"))
+print("EMAIL PASS:", os.getenv("EMAIL_HOST_PASSWORD"))
