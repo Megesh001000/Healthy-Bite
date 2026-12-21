@@ -1,1 +1,10 @@
-asgiref==3.9.2Django==5.2.7django-widget-tweaks==1.5.1# mysqlclient==2.2.7pillow==11.3.0python-dotenv==1.2.1sqlparse==0.5.3tzdata==2025.2
+asgiref==3.9.2
+Django==5.2.7
+django-widget-tweaks==1.5.1
+# Local MySQL dependency
+# Uncomment mysqlclient when installing local MySQL dependencies
+# mysqlclient==2.2.7
+pillow==11.3.0
+python-dotenv==1.2.1
+sqlparse==0.5.3
+tzdata==2025.2
