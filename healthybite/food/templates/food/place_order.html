@@ -40,9 +40,10 @@
                                 </div>
                             {% endfor %}
                              <button type="submit"
-                                    class="btn btn-success w-100 py-2 fw-bold mt-3">
-                                Confirm & Proceed to Payment
-                            </button>
+                                    class="btn btn-success w-100 py-2 fw-bold mt-3" id='submitBtn'>
+                            <span class="btn-text">Confirm & Proceed to Payment</span>
+                            <span class="spinner-border spinner-border-sm d-none "  aria-hidden="true" id='spinner'></span>
+                            <span class="visually-hidden">Loading...</span>
                                 
                         </form>
                     </div>
@@ -58,5 +59,22 @@
 .btn-success:hover {
     transform: translateY(-1px);
 }
+@media (max-width: 768px) {
+    .card {
+        border-radius: 12px;
+    }
+    img {
+        height: 180px ;
+    }
+    h4 {
+        font-size: 1.1rem;
+    }
+}
 </style>
+<script>
+    document.querySelector('form').addEventListener('submit',function(){
+        document.getElementById('submitBtn').disabled=true;
+        document.getElementById('spinner').classList.remove('d-none')
+    })
+</script>
 {% endblock %}

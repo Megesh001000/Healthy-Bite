@@ -66,7 +66,7 @@ def email_otp_login(request):
                     None,
                     [email],
                 )
-            messages.success("OTP Sended Successfully")
+            messages.success(request,"OTP Sended Successfully")
             
             request.session["otp_user_id"]=user.id
             return redirect("accounts:verify_otp")
