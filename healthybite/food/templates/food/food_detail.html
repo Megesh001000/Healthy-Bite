@@ -1,0 +1,47 @@
+{% extends 'base/layout.html' %}
+{% load static %}
+
+{% block title %}{{ food.name }} - HealthyBite{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-6">
+            {% with food.get_image as image_path %}
+                {% if image_path %}
+                    <img src="{{ image_path }}" class="img-fluid rounded shadow-sm" alt="{{ food.name }}">
+                {% else %}
+                    <img src="{% static 'images/default-food.jpg' %}" class="img-fluid rounded shadow-sm" alt="{{ food.name }}">
+                {% endif %}
+            {% endwith %}
+        </div>
+        <div class="col-md-6">
+            <h2 class="text-success">{{ food.name }}</h2>
+            
+            <p class="text-muted">{{ food.description }}</p>
+
+            <hr>
+            {% comment %} <h5 class="text-primary">Nutrient Info</h5>
+            <p class="text-dark">{{ food.nutrients }}</p> {% endcomment %}
+
+            {% if food.ingredients %}
+                <h5 class="text-primary mt-4">Ingredients</h5>
+                <p>{{ food.ingredients }}</p>
+            {% endif %}
+            
+            <div class="mt-4">
+                <span class="fs-4 fw-bold text-primary">₹{{ food.price }}</span>
+                {%if user.is_authenticated%}
+                    <a href="{% url 'food:place_order' food.slug %}" class="btn btn-warning btn-lg ms-3">Order Now</a>
+                {%else%}
+                     <a href="{% url 'accounts:login'  %}" class="btn btn-secondary btn-lg ms-3">Login In Order</a>
+                {%endif%}
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5">
+        <a href="{% url 'food:menu' %}" class="btn btn-outline-secondary">&larr; Back to Menu</a>
+    </div>
+</div>
+{% endblock %}

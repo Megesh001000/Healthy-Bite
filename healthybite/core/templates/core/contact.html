@@ -1,0 +1,66 @@
+{%extends 'base/layout.html'%}
+
+{%load static%}
+{%block content%}
+<div class="container py-5">
+    <div class="row justify-content-center ">
+        <div class="col-md-8">
+            <h2 class="fw-bold text-success text-center mb-4">Contact Us</h2>
+            <form method="post" novalidate>
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label  class="form-label fw-semibold">Name</label>
+                    <input type="text" name="name" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label  class="form-label fw-semibold">Email</label>
+                    <input type="email" name="email" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label  class="form-label fw-semibold">Message</label>
+                    <textarea name="message" row='4' class="form-control" requires>
+
+                    </textarea>
+                </div>
+                <a href="mailto:megwa2035@gmail.com" class="btn btn-sm btn-primary">Send Message</a>
+
+            </form>
+
+        
+
+        </div>
+        <hr class="my-4">
+        <div class="text-center ">
+            <p class="fw-semibold text-muted mb">You can also reach us on</p>
+         
+                <a href="" class="btn text-decoration-none mx-1">
+                    <img src="{%static 'images/insta.png'%}" height=50px width=50px alt="instagram" class="img img-fluid rounded">
+                </a>
+                <a href="" class="btn text-decoration-none mx-1">
+                    <img src="{%static 'images/face.png'%}" height=50px width=50px alt="instagram" class="img img-fluid rounded">
+                </a>
+                <a class="btn text-decoration-none mx-1" href="mailto:megwa2035@ggmail.com">
+                    <img src="{%static 'images/mail.png'%}"  height=50px width=50px alt="instagram" class="img img-fluid rounded">
+                </a>
+                <a class="btn text-decoration-none mx-1" href="https://wa.me/63807301287?text=Hello%20World!">
+                    <img src="{%static 'images/whatsapp.png'%}"  height=50px width=50px alt="instagram" class="img img-fluid rounded">
+                </a>
+                 <a class="btn text-decoration-none mx-1" href="tel:6380730128">
+                    <img src="{%static 'images/call.png'%}"  height=50px width=50px alt="instagram" class="img img-fluid rounded">
+                </a> 
+           
+        </div>
+       
+    </div>
+
+</div>
+<style>
+a:hover{
+        transform:translateY(-2px);
+        
+    }
+    
+</style>
+{%endblock%}

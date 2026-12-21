@@ -1,0 +1,23 @@
+.login-card{
+    max-width: 420px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 15px;
+    color:#ffffff; box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    animation: pop 0.4s ease-out;
+    
+}
+@keyframes pop{
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+.login-img{
+    width: 130px;
+    margin-bottom: 15px;
+    animation: float 3s infinite ease-in-out;
+}
+ @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0px); }
+    }

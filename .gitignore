@@ -1,0 +1,25 @@
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Environment variables
+.env
+.env.*
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Django migrations
+# Keep migration .py files in Git
+*/migrations/__pycache__/
+
+# Media uploads
+media/
+
+# IDE
+.vscode/
+
+# Logs
+*.log

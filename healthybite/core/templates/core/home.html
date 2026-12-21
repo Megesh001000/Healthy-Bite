@@ -1,0 +1,24 @@
+{% extends 'base/layout.html' %}
+
+{% block title %}HealthyBite{% endblock %}
+
+{% block content %}
+
+<section class="hero-section d-flex align-items-center justify-content-center text-center text-white">
+    <div class="container animate-fade-up">
+        <h1 class="display-4 fw-bold mb-3">Welcome to <span class="text-warning">HealthyBite</span> 🍲</h1>
+        <p class="lead mb-4">Nutritious, Delicious — Crafted with Love.</p>
+        <a href="{% url 'food:menu' %}" class="btn btn-lg btn-warning shadow-lg animate-hover">
+            🍴 Explore Menu
+        </a>
+    </div>
+</section>
+
+<!-- info Section -->
+<section class="py-5 bg-light animate-fade-in">
+    <div class="container text-center">
+        <h2 class="text-success fw-bold mb-3">Fresh • Healthy • Tasty</h2>
+        <p class="lead text-muted">Designed for Providing Healthier Foods <br>EAT-LIFT-SLEEP </p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends 'base/layout.html' %}
+{% block title %}Menu - HealthyBite{% endblock %}
+{%load static%}
+
+{% block content %}
+<div class="container py-5 fade-in">
+
+     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu" color='black'>
+      <span class="navbar-toggler-icon"></span>
+    </button>
+``
+
+    
+
+
+    <div class="bg-light p-5 mb-4 rounded-3 shadow-sm text-center">
+    {% comment %} <h1 class="display-5 fw-bold text-success">Welcome to HealthyBite</h1>
+    <p class="fs-5 text-muted">Fresh, Healthy & Tasty – Just a Click Away!</p> {% endcomment %}
+
+        <form method="get" action="{% url 'food:menu' %}" class="d-flex mb-4">
+            <input type="text" name="search" placeholder="Search food..." class="form-control me-2" value="{{ request.GET.search }}">
+            <button type="submit" class="btn btn-outline-primary">Search</button>
+        </form>
+
+        <h2 class="text-center text-success mb-4">🍽️ Our Delicious Menu</h2>
+
+    <!-- filter by category -->
+        <div class="text-center mb-4">
+            <a href="{% url 'food:menu' %}" class="btn btn-outline-success me-2">All</a>
+            {% for category in categories %}
+                <a href="{% url 'food:menu' %}?category={{ category.id }}" class="btn btn-outline-secondary me-2">
+                 {{ category.name }}
+                </a>
+            {% endfor %}
+        </div>
+
+  
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+    
+            {% for food in page_obj %}
+                <div class="col">
+                    <a href="{% url 'food:food_detail' food.slug %}" class="text-decoration-none text-dark">
+                        <div class="card h-100 shadow-sm">
+                            {% with food.get_image as image_path %}
+                            {% if image_path %}
+                                <img src="{{ image_path }}" class="card-img-top" alt="{{ food.name }}">
+                            {% else %}
+                                <img src="{% static 'images/default-food.jpg' %}" class="card-img-top" alt="{{ food.name }}">
+                            {% endif %}
+                            {% endwith %}
+                            <div class="card-body text-center">
+                                <h5 class="card-title text-success fw-bold">{{ food.name }}</h5>
+                                {% comment %} <p class="text-muted">{{ food.description|truncatechars:80 }}</p> {% endcomment %}
+                                {% comment %} <p class="fw-semibold text-secondary"> {{ food.nutrients }}</p> {% endcomment %}
+                                <p class="fs-5 fw-bold text-primary">₹{{ food.price }}</p>
+                                <a href="{% url 'food:place_order' food.slug %}" class="btn btn-warning btn-sm mt-1">Order Now</a>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+           
+       
+            {% empty %} 
+                <p class="text-center text-muted">No food items found.</p>
+            {% endfor %}
+        </div>
+   
+
+
+
+
+    <!-- Pagination -->
+    <div class="d-flex justify-content-center mt-5">
+        <nav>
+            <ul class="pagination">
+                {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if request.GET.category %}&category={{ request.GET.category }}{% endif %}">Previous</a>
+                    </li>
+                {% endif %}
+                {% for num in page_obj.paginator.page_range %}
+                    <li class="page-item {% if num == page_obj.number %}active{% endif %}">
+                        <a class="page-link" href="?page={{ num }}
+                            {% if request.GET.category %}&category={{ request.GET.category }}{% endif %}
+                            {%  if request.GET.search%}& search={{request.GET.search}}{%endif%}">
+                                {{ num }}
+                        </a>
+                    </li>
+                {% endfor %}
+                {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" 
+                            href="?page={{ page_obj.next_page_number }}
+                            {% if request.GET.category %}&category={{ request.GET.category }}{% endif %}">
+                            Next
+                        </a>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+    </div>
+</div>
+{% endblock %}
