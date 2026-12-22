@@ -299,7 +299,7 @@ We aim to make choosing better food a convenient and enjoyable part of everyday 
 
 ## 👨‍💻 Developer
 <p><strong>Megeshwaran M</strong><br>
-<a href="https://megeshwaranmportfolio.vercelapp">Portfolio<a><br>
+<a href="https://megeshwaranmportfolio.vercel.app">Portfolio<a><br>
 GitHub: <a href="https://github.com/Megesh001000">@Megesh001000</a></p>
 
 <p><strong>Dharshan M</strong><br>
