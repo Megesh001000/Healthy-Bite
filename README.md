@@ -300,9 +300,9 @@ We aim to make choosing better food a convenient and enjoyable part of everyday 
 ## 👨‍💻 Developer
 
 **Megeshwaran M**
-Portfolio:(https://megeshwaranmportfolio.vercel.app)
+[Portfolio](https://megeshwaranmportfolio.vercel.app)
 GitHub: [@Megesh001000](https://github.com/Megesh001000)
-
+<b>
 **Dharshan M**
 GitHub: [@Dharshandharshan](https://github.com/Dharshandharshan)
 ---
