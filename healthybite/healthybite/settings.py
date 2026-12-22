@@ -87,7 +87,7 @@ WSGI_APPLICATION = 'healthybite.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-if os.environ.get("VERCEL"):
+if os.environ.get("VERCEL")  == "1":
     DATABASES = {
         "default": {
             "ENGINE": "django_tidb",

@@ -1,10 +1,16 @@
 
 .hero-section {
     min-height: 90vh;
-    background: url('/static/images/food.png') center/cover no-repeat;
+    background: 
+        linear-gradient(
+            rgba(0, 0, 0, 0.50),
+            rgba(0, 0, 0, 0.50)
+        ),
+        url('/static/images/food.png') center/cover no-repeat;
+
     position: relative;
     padding: 60px 20px;
-    background-color: #2e7d32; 
+    background-color: #2e7d32;
 }
 
 /* Fade animtion on load */
@@ -118,10 +124,10 @@ main {
 .btn:hover{
     transform: translateY(-5px);
     box-shadow: 0 6px 15px rgba(0,0,0,0.15);
-}s
+}
 
 .card{
-    transition: transform 0.2s ease,box_shadow 0.2s ease;
+    transition: transform 0.2s ease,box-shadow 0.2s ease;
 }
 
 .card:hover{
