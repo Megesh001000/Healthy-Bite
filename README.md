@@ -298,14 +298,12 @@ We aim to make choosing better food a convenient and enjoyable part of everyday 
 ---
 
 ## 👨‍💻 Developer
+<p><strong>Megeshwaran M</strong><br>
+<a href="https://megeshwaranmportfolio.vercelapp">Portfolio<a><br>
+GitHub: <a href="https://github.com/Megesh001000">@Megesh001000</a></p>
 
-Megeshwaran M
-[Portfolio](https://megeshwaranmportfolio.vercel.app)
-GitHub: [@Megesh001000](https://github.com/Megesh001000)
-
-Dharshan M
-GitHub: [@Dharshandharshan](https://github.com/Dharshandharshan)
----
+<p><strong>Dharshan M</strong><br>
+GitHub: <a href="https://github.com/Dharshandharshan">@Dharshandharshan</a></p>
 
 <p align="center">
   🥗 <b>HealthyBite — Eat Better. Live Healthier.</b>
