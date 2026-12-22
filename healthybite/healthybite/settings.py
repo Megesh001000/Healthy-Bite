@@ -90,8 +90,17 @@ WSGI_APPLICATION = 'healthybite.wsgi.application'
 if os.environ.get("VERCEL"):
     DATABASES = {
         "default": {
-            "ENGINE": "django.db.backends.sqlite3",
-            "NAME": "/tmp/db.sqlite3",
+            "ENGINE": "django_tidb",
+            "NAME": os.environ.get("DB_NAME", "healthybite"),
+            "USER": os.environ.get("DB_USER", ""),
+            "PASSWORD": os.environ.get("DB_PASSWORD", ""),
+            "HOST": os.environ.get("DB_HOST", ""),
+            "PORT": os.environ.get("DB_PORT", "4000"),
+            "OPTIONS": {
+                "ssl": {
+                    "ca": os.path.join(BASE_DIR, "isrgrootx1.pem"),
+                }
+            },
         }
     }
 else:
